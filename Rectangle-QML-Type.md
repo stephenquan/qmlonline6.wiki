@@ -24,6 +24,42 @@ Page {
 
 You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAABDnicbY2xDoMwDER3f0XEByA6dGFFqjqWLp1DEgWLgCtjxFDx7yVCoEblBsu+Z91h/yYWVUs9oekAkzOvaBCmMAI8tHfqA2rVjXW/71FPZ0QPPvx6UWtWQIPyQittqS5FcYrvDn0r/9xQIC5Vxs5mCWiIreN8503Qpjv9mLfia8JYW5zGWHfYC2xzgS9BWUY5)
 
+# Property Documentation
+
+## color : color
+
+This property holds the color used to fill the rectangle.
+
+The default color is white.
+
+![](https://doc.qt.io/qt-6/images/rect-color.png)
+
+```qml
+import QtQuick
+import QtQuick.Controls
+
+Page {
+    Frame {
+        Column {
+            spacing: 20
+
+            Rectangle {
+                color: "#00B000"
+                width: 80; height: 80
+            }
+
+            Rectangle {
+                color: "steelblue"
+                y: 100; width: 80; height: 80
+            }
+
+        }
+    }
+}
+```
+
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAABXXiclY1NCsIwEEb3c4qh7mV0JXFnwbXtDWIc0mCalHSKiPTuNohg7apvMXzzx3NtF5NgJdXgzB3crN2WMUiKvge4aMv4Apw4J91+c6aMfmjDzyDTd9q4YBXuCWaLmo3oYD3/PWRM9DEpLDZEJyIqFgcPd5NG4YGO2LCzjeQ8uxrX23ph9lc/8NL3VLijSbbKO8KnjvAGBZ5RKw==)
+
 ## gradient : var
 
 The gradient to use to fill the rectangle.
