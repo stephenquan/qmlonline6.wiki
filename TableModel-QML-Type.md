@@ -1,5 +1,22 @@
 Encapsulates a simple table model.
 
+# Properties
+ - [columnCount](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#columnCount-prop) : int
+ - [rowCount](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#rowCount-prop) : int
+ - [rows](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#rows-prop) : object
+
+# Methods
+ - [appendRow](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#appendRow-method)(object row)
+ - [clear](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#clear-method)()
+ - variant [data](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#data-method)(QModelIndex index, string role)
+ - object [getRow](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#getRow-method)(int rowIndex)
+ - QModelIndex [index](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#index-method)(int row, int column)
+ - [insertRow](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#insertRow-method)(int rowIndex, object row)
+ - [moveRow](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#moveRow-method)(int fromRowIndex, int toRowIndex, int rows)
+ - [removeRow](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#removeRow-method)(int rowIndex, int rows)
+ - bool [setData](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#setData-method)(QModelIndex index, string role, variant value)
+ - [setRow](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-tablemodel.html#setRow-method)(int rowIndex, object row)
+
 # Detailed Description
 
 The TableModel type stores JavaScript/JSON objects as data for a table model that can be used with [TableView](https://doc.qt.io/qt-6/qml-qtquick-tableview.html). It is intended to support very simple models without requiring the creation of a custom [QAbstractTableModel](https://doc.qt.io/qt-6/qabstracttablemodel.html) subclass in C++.
