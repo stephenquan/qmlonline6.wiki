@@ -8,22 +8,25 @@ import QtQuick.Controls
 
 Page {
     ListView {
+        id: listView
         anchors.fill: parent
         model: ContactModel {}
         delegate: Frame {
             width: ListView.view.width - 20
-            background: Rectangle {
-                color: index & 1 ? "#ddd" : "#ccc"
-                border.color: "#aaa"
-            }
             ItemDelegate {
+                width: parent.width
                 text: name + ": " + number
+                onClicked: listView.currentIndex = index
             }
         }
         ScrollBar.vertical: ScrollBar {
             width: 20
             policy: ScrollBar.AlwaysOn
         }
+        highlight: Rectangle {
+            color: "lightsteelblue"
+        }
+        focus: true
     }
 }
 
@@ -46,5 +49,5 @@ ListModel {
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAADOnicjVLbTsMwDH3PV1idxAuiG7uB+oIYFwkEgjEJnrPEtNFyGWm2bkL7dxKourVsCD+0OXZ8Yh9bqLmxDsZuvBBsRkQNxldGO2tkTsgzTRE+CXh7ELl7FViUMBjVLDM2j9+FlAnMqUXtqqAyHL03cFHmHgOCz00V9hBT6jCBW0sV7rAGKwR3WVK9GS/D59sJJ9Dt1O5OKZul1iw0T+AFmaM6lU2+YMxIYxMQmuMKjuAULiBqcc4jSPyBMRb9Spkay9HGZWbUopTWL21q6M6hui772lOAw5VLQIdujyHyfP6nF2qK9gDn9jRhfh5yRG28ROsEo17Zyrdfu4ZKcyMFW+9kxZeyoOv8STee25ANIe12bXDxh5KNJSEkDKcca7UgNxKVX4KdikK7vtWRXxGYKOGyrYA/vfvgYDCAXnfYj8i2jD/Z7k2mYWRNoQ+wnfe7w3+zTaiCN5HjAa5O/6wXVdJ8ARK/2Fk=)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAADg3icjVLJTsMwEL37K0a5ItKqGygSB1pAKgJBqQRn150mFl6K43RR1X/HbqNsbRGWEnsWP795M1wutbEwsZOMs2/Ca2Y40soaLVJC3mmMsCPg1gtP7SfHdW76xecRiNxdOKliiTZpuOBCRLCkBpUtglLP0Xn9A5TZV2/Bbl+EnYkxtRjBk6ESK0/5teZzm0QFkXDlfwcnXEOnXcsdW5QPOVoDpgJ1ZHfEOMmxuLERKM/jCoIIArepTM7QnKRqNRJOOKzoEbLMePCxmuMG7oD7vXaxLLs8TZnTXQypCVdoLGfUiVX4zsvRKHypHZNt5VZ4L9Z0m76pM88lPE6E+1ydH8gsVbFoqsW00MYVf0hLLaKYiQyDM2ALzbI0AmsyJMfInpBWq9bs8EeKxrQR4huaj0IxaY8CpVOvQsY3wvEYurGCqeQ2KTkcu+KC/X4fup1BLyAltT/RnnWiYGj0Wl1Au+11Bv9Gm1IJXzzFC1jt3k03KKT5BRic8js=)
 
