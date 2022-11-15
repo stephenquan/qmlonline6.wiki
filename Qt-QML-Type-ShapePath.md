@@ -8,6 +8,8 @@ Any property changes in these data sets will bubble up and change the output of 
 
 In the following example, the line join style changes automatically based on the value of joinStyleIndex:
 
+![image](https://user-images.githubusercontent.com/6844287/202042454-8ae967db-ce61-4ddf-87d9-c5b11eeddfa3.png)
+
 ```qml
 import QtQuick
 import QtQuick.Controls
