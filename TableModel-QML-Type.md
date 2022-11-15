@@ -21,6 +21,8 @@ Encapsulates a simple table model.
 
 The TableModel type stores JavaScript/JSON objects as data for a table model that can be used with [TableView](https://doc.qt.io/qt-6/qml-qtquick-tableview.html). It is intended to support very simple models without requiring the creation of a custom [QAbstractTableModel](https://doc.qt.io/qt-6/qabstracttablemodel.html) subclass in C++.
 
+![image](https://user-images.githubusercontent.com/6844287/201826237-86c90d9f-9253-4c2e-a1db-fdfb8bde75db.png)
+
 ```qml
 import QtQuick
 import QtQuick.Controls
@@ -114,6 +116,8 @@ If the type of the data at the modified role does not match the type of the data
 # Using DelegateChooser with TableModel
 
 For most real-world use cases, it is recommended to use [DelegateChooser](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-delegatechooser.html) as the delegate of a [TableView](https://doc.qt.io/qt-6/qml-qtquick-tableview.html) that uses TableModel. This allows you to use specific roles in the relevant delegates. For example, the snippet above can be rewritten to use [DelegateChooser](https://doc.qt.io/qt-6/qml-qt-labs-qmlmodels-delegatechooser.html) like so:
+
+![image](https://user-images.githubusercontent.com/6844287/201826449-52885fd5-1488-4fd2-a5b8-7823ca08dfb5.png)
 
 ```qml
 import QtQuick
