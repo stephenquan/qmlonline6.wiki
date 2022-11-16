@@ -53,7 +53,7 @@ Page {
         RowLayout {
             width: parent.width
             Button {
-                text: qsTr("Sleep Chain")
+                text: qsTr("Sleep Promise Chain")
                 onClicked: runAsync()
             }
         }
@@ -108,4 +108,4 @@ Page {
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAK+HictVZLb9w2EL77VxAKUHDRjbBOc5KRBraLnpw4Toz6UAQBzZ2VGFOkOqR2Ixj73zuUtOuVRDs1kuqgB2f4zTfDeUiVlUXPrvxVreTdkRp8pufWeLTajdcvRGNr744+iBzY/RGj60I5/5eCTf8ZLmFkYdGlK6V1xiqBYDzbS6VWVcY81rBfKu0SSDNAvQuvB1jhUsuMfZHWOKthIFjVRnplDRNVBWb5zuW8dPlcWj0bQbS0WiV+36vMvcv+EB5SYzd8tp2dDDZs44a0zXmapuSTKF3MSE8zHSqePEImMO5U0q9WGZ6wZDZPbrWQd8l/IwSIFn8mpQgfhOXjbB7e6OAgp4Bm7E9CgBGTjVr6ItunS7oOt3aRvWSvFgPdW/I/R1sbOviPIL0wuR7jdZ5pixlTZgnf2C/smL1lyQsASFhGL1LK5IkQfrSbLp0jwD3ZLnU7lhOda/gW2xouT6IdrV/ZcVSn557kCE0y0dg+x1znRltuNx3xQXVNmVEFPMWJHlHxBkUV6jNryaQ39Hnqbywuz8JRCWwu8dQ0mwJwavxZDnUsr8gli6Xw16oEbqjFhHLl3lFKFllZZs5RziazHw5vLJk/Sep/+kxgugb0SgrqT/u1eGqPkriyWsnmYFd6qjeicZdmZG571D5W1nrAafE8lqffy9Gz2ntqENMId9H9x10jTz5pgIqdF0KZSCCtOScf7oDKEGtz6hoj+ezJ0PW+nFuaGya0/QfzoYu7YG4v3IvCAY+DWqGtKPINW1O8EaiDreEpha/UJwZyYmyUySPFgFCBoBCshHZDiTXXqPKcEpjITiPnvK14pHP29GIiSmLKHX1BmYt8CY7GavOdXrrLh12Lb4PGlSGEtRhMNgRfo2GhND6gLZUDvt/Fe1LzPjbjyeCxiXk4OKBUIgUKLm8DAPeFcnN2z3ZM5mxkgm3Z2DUmhZcF4zSmYqOp29dKH43JDnMcloeMPAD+cjjsjheLxQFuF8d2cb+W+gIMZ4Tx5vcRvwHUq8XieESxD/4B6oN8+3wLv/3vFl4PLRwitKfE+2OaoGjwzEmqNvaG/R3+OMKogffUpubtl1YG3tflLdXw56EHatViptSN69J0OrMOK61qV0yFJ3H+3W9Ot7H7M8mSGc3WhFo8PQJMCc7Rb2ncw10Kbf8FgQW9uQ==)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAALAHictVZLb9w2EL77VwwUoOCiG2Gd5iQjDWwXPTlxnBj1oQgCmjsrMaZIlaR2Ixj73zuUtOuVRDs1kuqgB2f4zTfDeUiWlbEervxVLcXdkRx8pudGe2uUG69f8MbU3h194DnC/RHQdSGd/0vipv8MF9eiMNalK6lUBhW3qD3spULJKgNva9wvlWaJpBmg3oXXA6xwyWUGX4TRzigcCFa1Fl4aDbyqUC/fuZyVLp8Lo2YjiJZWq8Tue5W5d9kf3GOqzYbNtrOTwYZt3JAyOUvTlHzipYsZ6WmmQ8WTR8gExp1K+tVIzRJIZvPkVnFxl/w3QmitsT+TUoSPxeXjbB7e6OAwp4Bm8Cch4IjJRi59ke3TJV2HW7sIL+HVYqB7S/7n1tSaDv4jCs91rsZ4nWfK2AykXuI3+AWO4S0kLxAxgYxehBDJEyH8aDZdOkeAe7Jd6nYsJzrX+C22NVyeRDtav8JxVKfnnuQWm2SisX2Ouc6NttxuOuKD6poyowp4ihM9ouKN5VWoz6wlk97Q56m/MXZ5Fo6K2+bSnupmU6CdGn+WQx3LK3LJ2JL7a1ki09RiQrky7ygli6wsM+coZ5PZD4c3lsyfBPU/dcZtukbrpeDUn/Zr8dQeJXFllBTNwa70VG144y71yNz2qH2sjPFop8XzWJ5+L0fPau+pQUwj3EX3H3dtWfJJIVbwwZpSOoTzgksdCajR5+TLHVI52lqfukYLNnsyhL1P54bmhw7t/4FG6OYumN0L96Jw0OPgVtZUdAINrCnuFqmTrfEpha/ULwZyYqylziNFYbFCTqFYceWGEqOvrcxzSmQiO42g86ZikQ7a04uJKJkph9QFZbBlS3Q0Xpvv9NRdXuxafRs0JjUhrPlgwln0tdUQSqQ/SrbfxXpS8z424wnhbRPzcHBAqbAUKLy8DQDMF9LN4R52TOYwMgFbGLsGgntRAKNxFRtR3b5W+mhMdpjjsDxk5AHwl8Ohd7xYLA5wuzi2i/u11BeoGRDGm99H/AZQrxaL4xHFPvgHqA/y7fMt/Pa/W3g9tHCI0J4S649pgqLQgxNUbfAG/g5/HmHk4HtqV/P2S0mN7+vylmr489ADuWoxU+rKdak7nVmHlVa1K6bCkzj/7nen29j9oWTJjGZsQq2eHgGmROfo9zTu4S6Ftv8CVb/AuA==)
