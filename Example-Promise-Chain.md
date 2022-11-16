@@ -8,13 +8,16 @@ Page {
         clip: true
         model: ListModel {
             id: _console
+            function appendMsg(msg,col) {
+                append({msg,col,ts:Date.now()});
+            }
             function log(...params) {
                 console.log(...params);
-                append({msg: params.join(" "),col:"black"});
+                appendMsg(params.join(" "),"black");
             }
             function error(...params) {
                 console.log(...params);
-                append({msg: params.join(" "),col:"red"});
+                append(params.join(" "),"red");
             }
         }
         delegate: Frame {
@@ -26,13 +29,17 @@ Page {
                 width: parent.width
                 Text {
                     text: index + 1
-                    color: "#888"
+                    color: "grey"
                 }
                 Text {
                     Layout.fillWidth: true
                     text: msg
                     color: col
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                }
+                Text {
+                    text: Qt.formatTime(new Date(ts),"h:mm:ss ap")
+                    color: "grey"
                 }
             }
         }
@@ -49,66 +56,6 @@ Page {
                 text: qsTr("Simple Promise Chain")
                 onClicked: runAsync()
             }
-        }
-    }
-
-    function fetch(url, options) {
-        return new Promise(function (resolve, reject) {
-            try {
-                let method = "GET";
-                let xhr = new XMLHttpRequest();
-                xhr.onreadystatechange = function () {
-                    try {
-                        if (xhr.readyState !== 4) return;
-                        let res = {
-                            responseText: xhr.responseText,
-                            status: xhr.status,
-                            json: function () {
-                                return JSON.parse(this.responseText);
-                            }
-                        };
-                        resolve(res);
-                    } catch (rsc) {
-                        reject(rsc);
-                    }
-                };
-                xhr.open(method, url, true);
-                xhr.send();
-            } catch (err) {
-                reject(err);
-            }
-        } );
-    }
-
-    function _asyncToGenerator(fn) {
-        return function() {
-            var self = this,
-            args = arguments
-            return new Promise(function(resolve, reject) {
-                var gen = fn.apply(self, args)
-                function _next(value) {
-                    _asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value)
-                }
-                function _throw(err) {
-                    _asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err)
-                }
-                _next(undefined)
-            })
-        }
-    }
-
-    function _asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {
-        try {
-            var info = gen[key](arg)
-            var value = info.value
-        } catch (error) {
-            reject(error)
-            return
-        }
-        if (info.done) {
-            resolve(value)
-        } else {
-            Promise.resolve(value).then(_next, _throw)
         }
     }
 
@@ -135,4 +82,4 @@ Page {
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAPWHicvVdtb9s2EP6eX8GpwCCjmpC0+xAoyIYk2DoMadLGRjOgKAJGOltKKFIlKTtC4f++Iylb1puTbej0wXrhvTy8e+6OzvJCSE0+6o9lFj8eZK3X8EJwLQVT3e+XtBKlVgcf6ALItwOC12Wm9KcMVvWruSiPUyFVOM8Yi0hBJXBNtqsxy4qIaFnC9lMuEkBJY+q9edyxZa4sichdLLgSDFoL85LHOhOcMLHwwzBEVzRXk466deq0w7bgSU+OFgXwxP+Wq4VFjlLhg8i47xFvEsSCRd49o/Gjt+4or4eBgZRC/m/QJCR7gDVPGGJYUA0R+R3NQAfUKkt0Gm0TGy7Nj/1IfiJvDluy9xiLhRQlxxTdQKwpX7CuPbdJJmREMp7AE/mRHJFfifcKADwS4UMcx96eaN6IlSPegOEarCOZQ9mTmcHTkKq5NC5tYL0mR4MyNXbv1fHxsdeTWP8Td24btjBuHfBWHfSRYbL3YcLb4PJK0sJUUmTBhLf4eqZvhUzOTaqorK7lGa9WKci+8/Wz9JnG2BvYOZXhEqTOYoq1u/02TKYObQrBsrja0QrP2IpW6pp33K0P7G0uhAbZp+sYM55jxXmpNVZnP0ku6l/VTPreFJsfkvmDFHmmgFykNOPepKci+AVu5hGwAmTJz1TFY3+yN4abTW2axBx0nPqlZAERhfnS6hMSdCk54dhiayj+VtOXgL1jCQFKPWD5dfuLltXAJhlokoNORUJOiffut5nX7zZG5imVKGAc//X+8g+tixv4WoLS/kB3QtlQcAk0qZTG1hKn2AoA1RusQ81vHOTmyubEN8at6akxTX44PSU/T+rA9KHsbgHjgxjGrZsLZQqMOcxs7p2v5kuwV9fstVROyz3vl39QgkcviEkbnyXAn9PrKzMdMP86zVQL5EBCdq9+j9qujCvW1DIUGzG/JjFF5iILVbxvI46bVmrEUL8JjTAMR6DvqBsQWzCmf47QUZlx2Z2GG8g4mIcg11DN6ugYJfVSt4zvqKn9mXgHHCTVOPfnfKCQN/K93C+xeSpgcySsSXCbSFQuDJPxVubY01RrcU+LeK5DbBwvgJti5SEeM1jlGxyBddpveM2GOVLPX1KGKRhJv4vJNiJTDYWPrgLSgRU4Y3jTqRSrgHjm1QuIs/6CqdugshbGEvzfQNk7ojLGX4DJBQgnLswzDklnKjSvw2PhX8N8hMrmbnf//SZrsp7xucC0o9XPqPTFN0o9IZsClDLCoX3ZqYWmnEQv3k0xiU64HGEHjham21s/ieA9Um06UocTawJMdQ+ddR2EbZ1Qp9hAWuF6LgvNTN/x0LV+dHh41BhyXuxwLhlW3OkvHXB3u2f+WupkqKLfoN1mYf09XLz9Ti52LVmS+HXT7dkxc1rF2NqRY59NaZnzMVzhSc8WWsiwdq7K/B4k+dLegmGLkcBjcJlzJzNxtsKiVGl/8WR4B+5vmlN0/6kib4J/CDw89uPNmMlBKfzXO7zDzUBYH/wNYk3eYg==)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAInnictVZLb9swDL7nVwgeMNhYJiTbzUE3pB126rvFehiGQpUZW6sseZJc1yjy30c/msSPdiu26hBLIvXxI0VSEWmmjSNn7iwX/HYiOkt6oJUzWtr+/iErde7s5JTFQB4mBMehsO6bgKJdVoMpnmhj6UpIGZKMGVCObKRciiwkzuSw2Up1BKhZQR1V0x2saogoJNdcK6sldASrXHEntCIsy0BFRzb2UxtPuZZBD6KmVSv5D63K1NnwC3NAlS78YB0sOgfW44akjn1KKfrEUjtmpKVJu4qLJ8hUjBsV+lML5XvEC6bejWT81vs7QmCMNv+T0ggfA9HTbLYzvDiIMaAh+YoI0GNSiMgl4SZd6F31U2+S9+TDrKN7g/7HRucKL/4cuGMqln28xjOpTUiEiuCevCVz8pl4bwDAIyFOOOfeMyE810WTziPALdkmdRuWA51LuB87Wg2Hokda78h8VKfl7sUGSm+gsX6JucaNutyuGuKd6hoywwp4jhN+RsWFYVlVn2FNhl7hcumutIn2q6tipjwxS1UWCZih8Rc51LA8Q5e0SZm7FCn4CltMVa6+s5iSSZimobWYs17wz+EdS+YLjv1P7jND78A4wRn2p83eeGr3kjjTUvBy5xRdyoKV9kT1zK0n9WeltQMzLJ6n8vRPObqfO4cNYhjhJrq/7KXxvQts8Fhap0anwgI5SJhQIxHV6gCduQWsR5OrpS0V94NnY/jo1GOf2h7bYdSapQawQd2BP5/N5ltY6hJQPvFRmksXkL1PPWeudztbq9VtUwZcbhTezGy+Faxfw8THVzKxi8SZ4wlCYc8fwZHgiOU6A7JHvlfvQtUQ4BiTaVqvpFBwnKc3YMiPrgtiVWNSrJk8VY1O0GDRLLfJULgY96B5jJqDzfsRegF2QA8LET8VTArW4p+HcQ8XbeqsfwOzlSoz)
