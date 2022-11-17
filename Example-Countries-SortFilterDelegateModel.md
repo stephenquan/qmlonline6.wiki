@@ -20,7 +20,9 @@ Page {
                 model: SortFilterDelegateModel {
                     id: sortFilterDelegateModel
                     model: Countries { }
-                    filter: search.text ? model => model.country.toLowerCase().indexOf(search.text.toLowerCase()) !== -1 : null
+                    filterRole: "country"
+                    //filterText: search.text
+                    filterRegExp: search.text ? new RegExp(search.text, "i") : null
                     sortRole: "country"
                     sortOrder: ascending.checked ? Qt.AscendingOrder : Qt.DescendingOrder
                     delegate: Frame {
@@ -28,10 +30,18 @@ Page {
                         property int visibleIndex: DelegateModel.visibleIndex
                         background: Rectangle {
                             color: visibleIndex & 1 ? "#eee" : "#ccc"
+                            border.color: "#aaa"
                         }
-                        ItemDelegate {
+                        RowLayout {
                             width: parent.width
-                            text: country
+                            Text {
+                                text: visibleIndex + 1
+                                color: "grey"
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: country
+                            }
                         }
                     }
                 }
@@ -52,18 +62,31 @@ import QtQml.Models
 
 DelegateModel {
     id: delegateModel
-    property var filter: null
-    property var sortRole: ""
+    property string filterRole: ""
+    property var filterText: null
+    property var filterRegExp: null
+    property string sortRole: ""
+    property var sortRoles: null
     property int sortOrder: Qt.AscendingOrder
+    property var sortOrders: null
     property int sortCaseSensitivity: Qt.CaseInsensitive
-    onFilterChanged: Qt.callLater(sort)
-    onSortRoleChanged: Qt.callLater(sort)
-    onSortOrderChanged: Qt.callLater(sort)
+    property int updateIndex: 0
+    onFilterRoleChanged: Qt.callLater(sort, 0)
+    onFilterTextChanged: Qt.callLater(sort, 0)
+    onFilterRegExpChanged: Qt.callLater(sort, 0)
+    onSortRoleChanged: Qt.callLater(sort, 0)
+    onSortRolesChanged: Qt.callLater(sort, 0)
+    onSortOrderChanged: Qt.callLater(sort, 0)
+    onSortOrdersChanged: Qt.callLater(sort, 0)
+    onSortCaseSensitivityChanged: Qt.callLater(sort, 0)
     groups: [
         DelegateModelGroup {
             id: allItems
             name: "all"
             includeByDefault: true
+            onCountChanged: {
+                Qt.callLater(sort, ...(allItems.count === 0 ? [0] : []));
+            }
         },
         DelegateModelGroup {
             id: visibleItems
@@ -73,22 +96,27 @@ DelegateModel {
     filterOnGroup: "visible"
 
     function compareItems(a, b) {
-        if (!sortRole) return 0;
-        let valueA = a[sortRole];
-        let valueB = b[sortRole];
+        if (!sortRole && !sortRoles) return 0;
+        let _sortRoles = sortRoles ?? [ sortRole ];
         let cmp = 0;
-        if (typeof(valueA) === 'number' && typeof(valueB) === 'number') {
-            cmp = valueA - valueB;
-        } else {
-            valueA = valueA.toString();
-            valueB = valueB.toString();
-            if (sortCaseSensitivity === Qt.CaseInsensitive)
-                cmp = valueA.toLowerCase().localeCompare(valueB.toLowerCase());
-            else
-                cmp = valueA.localeCompare(valueB);
+        for (let index = 0; index < _sortRoles.length; index++) {
+            let _sortRole = _sortRoles[index];
+            let _sortOrder = sortOrders ? sortOrders[index] : sortOrder;
+            let valueA = a[_sortRole];
+            let valueB = b[_sortRole];
+            if (typeof(valueA) === 'number' && typeof(valueB) === 'number') {
+                cmp = valueA - valueB;
+            } else {
+                valueA = valueA.toString();
+                valueB = valueB.toString();
+                cmp = sortCaseSensitivity === Qt.CaseInsensitive
+                      ? valueA.toLowerCase().localeCompare(valueB.toLowerCase())
+                      : valueA.localeCompare(valueB);
+            }
+            if (_sortOrder === Qt.DescendingOrder) cmp = -cmp;
+            if (cmp) return cmp;
         }
-        if (sortOrder === Qt.DescendingOrder) cmp = -cmp;
-        return cmp;
+        return 0;
     }
 
     function findInsertIndex(item, head, tail) {
@@ -107,22 +135,34 @@ DelegateModel {
         return tail;
     }
 
-    function sort() {
-        allItems.setGroups(0, allItems.count, [ "all" ] );
-        for (let index = 0; index < allItems.count; index++) {
-            let visible = !filter || filter(allItems.get(index).model);
+    function sort(index) {
+        if (index !== undefined) updateIndex = index;
+        if (updateIndex === 0) allItems.setGroups(0, allItems.count, [ "all" ] );
+        for (let ts = Date.now(); updateIndex < allItems.count && Date.now() < ts + 500; updateIndex++) {
+            let visible = true;
+            if (filterRole) {
+                let item = allItems.get(updateIndex).model;
+                let val = item[filterRole];
+                if (val && filterText) {
+                    visible = visible && (val.toLowerCase().indexOf(filterText.toLowerCase()) !== -1);
+                }
+                if (val && filterRegExp) {
+                    visible = visible && val.match(filterRegExp) !== null;
+                }
+            }
             if (!visible) continue;
-            allItems.setGroups(index, 1, [ "all", "visible" ]);
-            if (!sortRole) continue;
+            allItems.setGroups(updateIndex, 1, [ "all", "visible" ]);
+            if (!sortRole && !sortRoles) continue;
             let visibleIndex = visibleItems.count - 1;
             if (visibleIndex <= 0) continue;
             let newIndex = findInsertIndex(visibleItems.get(visibleIndex).model, 0, visibleIndex - 1);
             if (newIndex === visibleIndex) continue;
             visibleItems.move(visibleIndex, newIndex, 1);
         }
+        if (updateIndex < allItems.count) Qt.callLater(sort)
     }
 
-    Component.onCompleted: Qt.callLater(sort)
+    Component.onCompleted: Qt.callLater(sort, 0)
 }
 
 // Countries.qml
@@ -326,6 +366,7 @@ Yemen
 Zambia
 Zimbabwe`
     function reload() {
+        clear();
         for (let country of countries.split(/\n/)) {
             append({country});
         }
@@ -334,4 +375,4 @@ Zimbabwe`
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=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)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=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)
