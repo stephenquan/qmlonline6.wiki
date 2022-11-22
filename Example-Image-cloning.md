@@ -22,21 +22,23 @@ Page {
         x: 250
         y: 50
     }
-    Text {
-        id: txt
+    Frame {
         x: 50
         y: 300
         width: parent.width - 100
-        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+        TextEdit {
+            id: txt
+            width: parent.width
+            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+        }
     }
     Component.onCompleted: {
         rect.grabToImage(function (result) {
-            img.source = result.url;
-            let z = System.image(result.image);
-            txt.text = z.width + "x" + z.height;
+            let buf = System.image(result.image);
+            img.source = txt.text = buf.toDataURL();
         } );
     }
 }
 ```
 
-You can [Try it Online!](http://localhost:8000/out/qmlonline6.html?zcode=AAADAHicfVFNT8MwDL33V1g9bUJEg4lL0Q5jpx0QDCbtXFrTRqTxcFOtHep/J/1alzHhQ5T3YufZzzLbExvYmE0hoy9POlCsSBsmlQ/8d6ZIK6nRew0ThB8PbLxhZEKdqAE3IeMA2PInogzgYXZClYMOMjapw6Qok9Q4VESKOACfMfZP5DXpJkIdpcS5iFAb5LUOYB+yvTtJvex85rCD9AU9yBNbPRw7qL3xXGejKYMJMkvOPbi/akJXvsXSXFSb8h8H57M/FnZTihbBLdydZ3C4f6YYg1ZH7Cxcmh1x/ESFjkOuXnipq0OKjGc9rcguXjd/km7uCg3avsYumyWLhMOPLbXjTz4LHRlJGiaMeaHM9GI11hCRU8ERwgK6FFGwenSSrAwc7ft7lRvMhGx/7pNbMHXzrU/CNPYt4NhPfwN+6dvzKLqNjgU19NW1V3u/h1jIZg==)
+You can [Try it Online!](http://localhost:8000/out/qmlonline6.html?zcode=AAADJ3icbVJNb4JAEL3zKzae9NCNremFpgdr28SkTau18bzCCJvCjh2GKGn4711EhFXmQOY95s3Hy+p0h8RiwYtcBz+edqCcoWHCJGv43zRBk2gD3qeKQPx5wsYSAlYmShpchQ59QZY/Ewdf3I/PqHDQXoccO0wMOorZoQJMkHwxIAgHZ7JvdBXKBDFSJgMwDDQ3vtgpsrlTdBo7GTtsM/qCbsYj2XnQblB67XeetqY0Jug06npw12tCLX8llXblV5ZNxlee1WfJIxI34rZTsYIDv4SaL6ypluJDrxPdZu5/Urt3DME/NpVrC6e8RgqfMDehouKDpqbYx0DQa8wM7fMxVW80VZ4Ag12jXax6KjIitVnh0cThNjcBazRiSJDlCY8urrAdxCbfikfxVWQMqdRHWV1cg9GDe3cayQxzCsCKrAGS7Sk2tV0k47Ni9b18G3ZEpTiB0iu9f99U0U4=)
