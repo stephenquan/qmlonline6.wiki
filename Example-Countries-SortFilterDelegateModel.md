@@ -16,11 +16,11 @@ Page {
             clip: true
             model: SortFilterDelegateModel {
                 id: sortFilterDelegateModel
-                model: Countries { }
+                model: Countries { id: countries }
                 filterRole: "country"
                 //filterText: search.text
                 filterRegExp: search.text ? new RegExp(search.text, "i") : null
-                sortRole: "country"
+                sortRole: roleComboBox.currentText
                 sortOrder: ascending.checked ? Qt.AscendingOrder : Qt.DescendingOrder
                 delegate: Frame {
                     width: ListView.view.width - 20
@@ -39,6 +39,9 @@ Page {
                             Layout.fillWidth: true
                             text: country
                         }
+                        Text {
+                            text: seq.toFixed(3)
+                        }
                     }
                 }
             }
@@ -48,7 +51,12 @@ Page {
             }
         }
         Label { text: qsTr("%1 countries found").arg(sortFilterDelegateModel.count) }
-        CheckBox { id: ascending; text: qsTr("Ascending"); checked: true }
+        RowLayout {
+             Layout.fillWidth: true
+             CheckBox { id: ascending; text: qsTr("Ascending"); checked: true }
+             ComboBox { id: roleComboBox; model: ["country","seq" ] }
+             Button { text: qsTr("Random"); onClicked: { countries.reload(); sortFilterDelegateModel.sort() } }
+        }
     }
 }
 
@@ -340,15 +348,14 @@ Zimbabwe`
     function reload() {
         clear();
         let list = countries.split(/\n/)
-        .map(value => ({ value, sort: Math.random() }))
-        .sort((a, b) => a.sort - b.sort)
-        .map(({ value }) => value);
-        for (let country of list) {
-            append({country});
+            .map(value => ({ country:value, seq: Math.random() }))
+            .sort((a, b) => a.seq - b.seq);
+        for (let item of list) {
+            append(item);
         }
     }
     Component.onCompleted: reload()
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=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)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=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)
