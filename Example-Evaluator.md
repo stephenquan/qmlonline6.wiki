@@ -10,7 +10,19 @@ Page {
              id: expr
              SplitView.fillWidth: true
              SplitView.preferredHeight: parent.height / 2
-             text: "1 + 2 + 3 + 4"
+             text: `let sum = 1 + 2 + 3 + 4;
+console.log("sum: ", sum);
+
+let m = "Hello World".match(/Hello (.*)/);
+console.log("m: ", JSON.stringify(m));
+
+let d = Qt.formatDateTime(new Date(), "hh:mm:ss");
+console.log("d: ", d);
+
+let lst = [ "apple", "carrot", "banana" ];
+lst.sort();
+console.log("lst: ", JSON.stringify(lst));
+`
              onTextChanged: Qt.callLater(calc)
          }
          ConsoleView {
@@ -20,12 +32,25 @@ Page {
          }
     }
 
+    function pretty(val) {
+        let t = typeof(val);
+        if (t === 'string') {
+            return val;
+        }
+        if (t !== 'object') {
+            return JSON.stringify(val) + " (" + t + ")";
+        }
+        return JSON.stringify(val) + " (" + t + ")";
+    }
+
     function calc() {
         let console = _console;
         try {
             console.clear();
             let val = eval(expr.text);
-            console.log(val);
+            if (val) {
+                console.log(pretty(val));
+            }
         } catch (err) {
             console.error(err.message);
         }
@@ -83,4 +108,4 @@ ListView {
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAH63icpVXbTtwwEH3fr7CCVCXq1hTaBxRUVUBbtRKIchE8VsaZTVwcO7W9LCu0/95xkk2cLIt6sZSLPSczZ64RZaWNIxfuYi74/UQMtvREK2e0tOPzU7bUc2cn31kO5GlCcF1VUrgbAYt2Xy+meKGNpTMhZUoqZkC5XqqNwD1zQqsUVdMbME5wJnvENTy6z5lwoU6/RJYSeKzM8LSjUNu7FZkrUuLMHLbBKgMzMAayryDywq0Z0qLekl2yP/zSIZ2URHvkNdnH6x1e76MhRCvP+aRgKoes9godkqfMgYnxjSc9fNW/YpytljAO39rVH7yR/6e7Hrb2dIhrqKwm9WM2V9znhHi+cRIQkuBIS4V86FgddnJnliP6LYRyCczEyeFA6NU9MImqAB+xTyj1IR7B1jqkzmPEBdIVUnS8IDEmMdliGUXaeAAtwVqs1/D71m10fHc3TAL9VcpRzf9ta0xOhQ37gUtRBWEvdQbYEh505l8D9j7jLftO3Am75LCqApWd2TwubT7lWo4D0ADip1Y8dTb9hGVIlV7EyWoc47nxlf9NZfCI+eB6rhx5Q/Y2Y+XvSAhy1JWSL4aVEBheNFW49p0++Ft9iNr233a4O8bvc4NW0NdL4A7bRcJGBqU2KRE1p1dkj3wk0Q4ARAR7cIdzHo3I+XWpF00GRspaYm2D17uB3HftuPVwNbpebjCyHgwY6Q1J6wQ+NkQLwyqf3LQ2Tm9xe+RutcmOfVyYWZ6bI7VcFGCGBld/QrxhhONnpk3JnM/8tSghVliQfhM7m0xJVBRpWabWRsk25tHOwcFBtIVAWBRXHNtBHjNDH9o5nvZnmyUSFEOlpeDLAE2P5IIt7bkK1PdTqRklgcZxswynzehzP0UopVgIrLTPaKFDwOF2K30HNlj6UwsVRyRKptGdxAKPnmfQTKQXOYwh/8gC/2w9h9VvMGsyGg==)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAKWXicpVZRb9s2EH7Xr+AYYKVWj16zPQQygiLNNnRDuqxN0TwMRctQtMSWIjWSjiMU/u87SpYl0XaArjJskbzjx493x4+WVW2sR6/965XknxM56dJLo701ysXjV6wxK++Sv1kh0JcEwXNTK+nfSbHe9tuHaV4a6+hSKpWhmlmh/WA1VkKfeWl0BtD0nbBecqYGj7fiwf+WSz/GDI/MMyQeajsd3VFo17uVuS8z5O1KHHOrrVgKa0X+Usii9D1DWrZdNEen05ke6GTooxIeuVWFztEz9BSdwvdn+P6ySLjRzihBlSkIBo8M4VnwTBdJEiaFKfilUMqgW2NVjmnFPC/JvBsj9Id0nkYwHcifN9d/Ueet1IVcNqRKe8gcICF0S2MB6lfmxVtZCaIhDaFD0hnCZZlVVeYcjqHzFjrvoZTzAPYPwqyulQAL5sxa40Prjmn4YPR+kYAbdVAMJIYDwyGuMBzYfpyG0uiQ28uS6ULkbfYh8eoKOFsCLZ4O7puhedmtF5dZXxIftny+sSyCW18RU7+OyiZpX8uV5qF2EZSR9w25ZyodsQohDQH1TS3MsrUudka5RASM5+foSRepJ2m0IcBcWY1g2jBrE83/Lsw3d58E98fmR8loOT5FGBEMLx+aKT60wFdPj4MSkkjieGzzA1HpUzWs7W0TbaGvLq4Es2QUvR4O6ACUgBcJakDD+YzcQqCixMTwoXhHKYwAhpBsYE9wWhEByYjxeiwwGRscaCWcA3VM4+BuEojUfD4uZfpvpSKF/VohTq6kG6svV7IeFW9lcgECHJxeheaIfTg3W/Y78864yyZIgtD5K1eQyhUzbvYC2jmQL1vzzLssCBDVZk3STRRTvrJBZ//QuXiABHKz0h79iJ7txyr8AiFRAFaGfresEqOF191Z7vdO78NPOwhopz/t/O4Y/1xYWAX2+gYOC4iOEnsZVMZmSLacvgdlf47wiRACIxC1E845PnBK3ph1l4EIbEtse520vYk9aN+BiuywHpcp1F9DEOkDJd1uAl57prVldUhu1i5Ob6F74eEWyl+EuDDbXNsL3axLYcWR+n+EeMfokXvIu+lNdIw5Pjk7O8PHDuCoKG44HAf1gll6v/3XkA1j+yUyKobaKMmbkTe9UGvWuGs9gh9krNOeEWJ8WKbyFE0P2kIphUJglTuAQqcOi+OrDCew86WfjNQgwzid4TsFBY4PM+gU6VEOscv/ZAH/owYOm/8AKivb5A==)
