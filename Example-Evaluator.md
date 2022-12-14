@@ -49,17 +49,33 @@ console.log("lst: ", JSON.stringify(lst));
         }
         return JSON.stringify(val) + " (" + t + ")";
     }
+
+    function showError(err) {
+        let console = _console;
+        console.error("Error: " + err.fileName + ": " + err.lineNumber + ": " + err.message);
+    }
     
+    function showValue(val) {
+        let console = _console;
+        if (val === undefined) return;
+        if (typeof(val) === 'object') {
+            if (val instanceof Promise) {
+                val.then(r => showValue(r))
+                       .catch( err => showError(err) );
+                return;
+            }
+        }
+        console.log(pretty(val));
+    }
+
     function calc() {
         let console = _console;
         try {
             console.clear();
             let val = eval(expr.text);
-            if (val) {
-                console.log(pretty(val));
-            }
+            showValue(val);
         } catch (err) {
-            console.error("Error: " + err.fileName + ": " + err.lineNumber + ": " + err.message);
+            showError(err);
         }
     }
 }
@@ -115,4 +131,4 @@ ListView {
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAALc3icpVZtb9s2EP7uX8ExwCq1Dr1mKxDICIY06ZANeVmbIvkwFCtN0TYTilRIKo5Q+L/vKFmyRL8AXWVYEo/Hh8e75+4kslwbhz66j4VgjwPRG5IzrZzR0obyS1rqwrXip0xqJYXijQA/GZaMnty7Q5g6dFrLR+Hw4G864+jbAMF1m0vh7gRfrMb+oorNtbFkKqRMUE4NV66d1EbAkDqhVQJ2kDtunGBUtgpnOuUfUuE6gP4SaYL4S256wnb3aq97kbp5gpwp+A6t3PApN4anF1zM5q4xjsyrIRqho97CKbiNTGkmZFnZmkvqptpkRFt0cnKC8ILaDKN91+8In/MHelegW6osutJKY5QgfKYLcITBvf0cfwGbvkrukC0ydILeojfoCP6/wv+38YBpZbXkROpZhEEDcIZeMx4PBn6RX4IvuJQa3WsjU0wy6tg8GtWyiLyOR3EAU4P8dXtzTawzQs3EtIyyuIFMARJO7k9N3Tl1/LPIeKQg3n4QxUOE5/MkyxJrcQidVtBpAyWtA7B/EKZ5LjnMYEaN0c6/TaiCH0ZfxgNQIxbIF4VwMLHNVhB7a7/2PKnVZ/Dl2ZyqGU+r2AHF5CWYbCJ4Y3GrvewQr9osIHPDvX9XtvwQ/7xWQ72eWm1Ffa/zqoQkebkAVenVuemY5GlyrlmRAXXrpCBd0QqqekwLxXyqIWC+c2X0TGXcQfJh8UFxZc71tJodt5NiiiJX8fxV7e1XceAXwCyMQrBsvMWf9fqf/Ho9eeDM7VofBLSy8Q3CKMLwcP41xts2+O7lHf+2jvFsiEKfrGINnmnCvt7fmTI4RsNSJjk1UceDDRyYBFAcHlEbrUDNOysITgjvk6ATxgBg7ZYlnAmyHkVQ6UK8BgumtInwB/+ApAIngcTTk1/TjHufraW+IVwX2QQ42JNn3FpoBHEYmuUAyDcadfOJQPsIes/3tqjBpbDdRsOkyDtJlEHXgGbjla78a+fcPntX526n28mWB1CUuEqv7CzK7GzI9EYoaoXo22p66GziSyBRehHFyyAarDC+sfypUv4CoWe6UA4dorebvvJ3MIjPACtBfxjv/vXGi7qkNGcnz/5WCQHt6JdWb0LZ48zALnDWT5BqUPck34i99MEWlU0/Q2+B3nTAOa/60QFjDG/JsU96UUcgAFsZtuqf1ag378vvFi7XWHurpb/qRgie3pIM1SHgsTG1MDT3wU2qzck9DE8d9MH0vfcLNeWNOVXlYs4N35E5ewyvLdrTCZ3t98JdluOD4+NjvCt1O6S4ZZAO8j015Hn1iZSsZZsU6ZAh11KwsqNNTuWClvZGdeDXBbCuWh3EMFn6hS1Y7qsSIQSIQDO7BYX0Fca7d1lnYK1LHrRQUMRxPMQTCQTH2y2oa9leG0KV/2kFfDiubVj+BzGmLuY=)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAANEXicpVZtb9s2EP7uX8ExwCqtCb1mGxDIyIY0bZENeWmbIvkwDCtD0RYTilRIKo5Q+L/vqDdLtBMsGw1LInl3fHj33JEiL7Rx6JP7VAp2NxGjLjnWyhktbTh+Sitdun74PpdaSaF4N4DvDUum9+6XPZjac1rLO+Hw5CNdcPRtgqBdFlK4K8GXbd83qlimjSVzIWWCCmq4cv2kNgK61AmtEsBBrrhxglHZCxzrlL9PhRsY9E2kCeKPhRkN9qvXa12L1GUJcqbkT0gVhs+5MTw94WKRuQ4cyeoumqL9keIc3EbmNBeyqrEWkrq5NjnRFh0eHiK8pDbH6Ln2G8Lv+C29KtElVRadaaUxShA+1iU4wuDReo4/AqavkjtkyxwdojfoNdqH/0/w/3k2YVpZLTmRehFhkAA7u14ynk0mXsmr4BMupUbX2sgUk5w6lkXTZiwiP8TTODDTGPnj8uKcWGeEWoh5FeVxZzIFk7Bzv2vq3lHHv4icRwri7TtRvItwliV5nliLQ9NpbTrtTEnrwNifCNOikBxmMKPGaOe/bqiCH0Z/zSYgRiyQLwrNwcQ2rDDs0X4deVKrL+DL44yqBU/r2AHF5ClANhF8sbiXXg2IVy8WkLnj3t8tlv/FPy/VUW8k1qBonk1eVZAkjycgKr04NwNInibvNCtzoG6TFGQ41JqqX/NSMZ9qCJjvXBU9UBkPLPmw+KC4quB6Xs/O+kkxR5Gref6q8farOPAL2CyNQqA22+LPRv87r69vbjlzT+kHAa0xvkYYRRhezn/GeNsCL1YPnWIzvXwPFDQRFIXQL228wTtd6NcYOl7yWhnXNoCbsBaM+Cjzc5pzv/R61NfV8zK/gVCOxnNuLdTTeBZSYATzisqSbwvfczB9BECljmGpUj4HCGnc+i0I9JoBTcifCFlnUijroM6DDvpodC4sDyV9A0niMq4igw5/HezDxPGGbNsgUX3J8q7pdAYhGtBzzILx+GoLW4a1ZJAN8XZq+CIRvcTXzlSBA7oFmeTURAFyb64ODeLwivokDsTGoR8kAardhELidjprl4WJs5rAVqfTYbUjcLgHN4OXXiAmp8IOrwFMimJQ4nI40+Eq4IXO/OcAsa+traf66X6yDwccGVylZ3YR5Xaxy7QMN90IRN/a6V1nE39AEaWXUbwKvMpK44/93yElHiECTJfKoT30ZtNX/gmA+AJsJeiD8Vm9XnjZFPxu7+TBP+pBsLb/Yy93Q9ndwsAqsNfPkFVwKkm+wRbpa4ioMX0PJz/cHHY45/VtYYcxhrdw+rNeNhEIjLXA2ttN3RvN+8NxS7o2tp49y3xrring6Y2ZdhPw2phaGlr44Cb14uQaukcObinpW+8XaqoLc6SqZcbNeMHVvwHeIHrmnuLs+KbyFHK8c3BwgJ8AMCTFJYN0kG+pIQ/tBTZZj21SZECGQkvBqoE0OZJLWtkLNTC/rkNN8RhYDJNlXF8CdV/sCCFABJrbLVbIWGDjhFuvss7ARpbcaqHgiMXxLr6RQHC8HUFzRD6LIRT5jyjgWr/GsPoHEoqg2Q==)
