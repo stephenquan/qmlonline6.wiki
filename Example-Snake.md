@@ -2,7 +2,8 @@
 import QtQuick
 import QtQuick.Controls
 Page {
-    property point pt: Qt.point(3, 3)
+    id: game
+    property point pt: Qt.point(10, 10)
     property point dir: Qt.point(1, 0)
     property int cellSize: 20
     property int w: 20
@@ -10,7 +11,7 @@ Page {
     focus: true
     property list<point> moves: [ ]
     property list<point> body: [ ]
-    Repeater {
+    Repeater { 
         model: body
         Rectangle {
             x: modelData.x * cellSize
@@ -29,9 +30,16 @@ Page {
     }
     Timer {
         repeat: true
-        running: true
+        running: game.activeFocus
         interval: 500
         onTriggered: move()
+    }
+    Frame {
+        visible: !game.activeFocus
+        anchors.centerIn: parent
+        Text {
+            text: qsTr("Click to Continue")
+        }
     }
     MouseArea {
         anchors.fill: parent
@@ -51,4 +59,4 @@ Page {
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAFNXichVRNb5wwEL3vr7D2xLYbi23UC20iRYl6aSMl2+RU9eDCAFaNbdnD7tIq/7222RCThdQHBPPemw9mxrzRyiC5x/uW578XfPRJr5VEo4Rd3LEKyN8FcUcbpcFgR7TiEonGzNFp+EjO1+R8NcUquIlomzVJX9E8KQchvvM/kJEP6Sm6nzbXg7lUeWszgqaFMU1wi59D5EvSqB040g/yc57zSxXdC2ULGhiCOZbvT6MKEFngDbYt5MhkJSDi+XPIevoNQ0YP5N1Q5YjVxaxujrXnBbp6J7EaeFXjDJgroVwDlsq4FGE5YE+Ll+dUAS55jdNZdwGaTHUuzdkUn9MzUCyjjB54M/rtJnQi6nAwtlJyWb2yuj6C2THXpI9pOliVfDC8qsDFycIkJKso3K1qLVwZYFFIJvNaGUtLLpwvzQxIjNxdC7cl3lmP0FKZHK5y5Dv44qdx5L9spUOUPEaOovCSJGEwqQBZYU0u3X74nSEX/cBSW/MSk9WnQeJnj+rW1onGyOw9BWhwtHGeguXERejsBbllWNOGy6R/YYckAO99fHrwm7om+7Gsm5N1R1nXy+qjrK//K3SWKvkNSrwzYO1zE2xfx3A7nIXrYRVrtn5w3hSdah71m4J0Tc42Y8WN2sv/abzk6R+GE4Es)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAF7HichVRLb9swDL7nV3A5OVsqJAN28dYCRYsCw1agzbLTsINq07YwRfIkOolX9L9XkhPHSexOB8Miv48P8SFWpTYEj/RYieTPSBxd2Y1WZLS0oweeIzyPwB2RxpDzFYZLaXSJhmootVAEJcWOy8Ilms+mMJ9N+nCpMF3gFE5hHpSglD/EP4zh4+xcu+kXF60400llYyBTnYQqhaUvwfMVrPQaHegX/B7GPOm0PkAWWCInNPAM4e7PSqco4wBsZQtMiKtc7p9tf7ZxA7/lxNkW3rdpHqHqLqoeQm1ESi7hXl2BIi9oQJloqV0Fxtq4EHHc6l5Gh29fAi74kvqjroOqN9ShMAdD3IdnMB13IlqKlX/3FmZCKTolDsJKKaHypkcZT0is8c63QotwRUWz5q5gn2azVqrV0og8R+czDm0RTTqu74yz1nG9FlY8Sdea7wbdcJUU2liWoPf3Vbn34cb9t4AlbumkOciJYvhrlyYa30g3gUAa/BAKVeF40lune11ZvDbIO7b2vjMh5ZlfrYJpn2ejYZk2CV4fcjhKPauU02i1e5SOF5FBFAaISVQ5FXDl5tjPNlw2g8VsITKKJp9bih8RVla2iErqiL2loGoNucXRgM9MhAa8hHtOBVsJFTU/fBsFxQfvn239RpnC5phWD9HqHa1uaMWO1uT/DWvLtPqOGT0YtHbfH7bJo91iF2GNTbqche/vN0nnnJ/lmwS3Uy/mx4xbvVH/43jKyyuI97OO)
