@@ -11,12 +11,32 @@ Page {
         ScrollBar.vertical.policy: ScrollBar.AlwaysOn
         TextEdit {
             id: textEdit
-            text: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            text: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+<path stroke="orange" stroke-width="2" fill="none" d="
+M 8 8
+m -6 -6
+l 12 0
+l 0 12
+l -12 0
+l 0 -12
+z
+"/>
 <path stroke="blue" stroke-width="2" fill="none" d="
-M 4 4
-L 16 4
-L 16 16
-L 4 16
+M 8 8
+m -4 -4
+l 8 0
+l 0 8
+l -8 0
+l 0 -8
+z
+"/>
+<path stroke="red" stroke-width="2" fill="none" d="
+M 8 8
+m -2 -2
+l 4 0
+l 0 4
+l -4 0
+l 0 -4
 z
 "/>
 </svg>`
@@ -71,4 +91,4 @@ z
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAHgHic3VVdb9owFH3Pr7Dct3XNB0VVFZVKa7dpk4q2jqp7xSQm8XDsyHEIdOK/75okJgFaIW1Ps1Ac33uOY5/7ActyqTR61I8lixYO6y3deym0krzYtz+QtSx14XwnCUW/HQRjEgGQPzNaNQYzWByiwjqsuWKxTkOUE0WFdrcr5KGB9aeUJam2gHppvfWX7ohyl1RpFhHuNhsO/LdAueQsWocd1wdekXXxTVjWE13pTzHTnSu019CNq+cwxhBNb4plglYZF8UIp1rnoedVVeVWl65UiTfwfd8DBEZLEOFOrkbYRz4cFn741rnJCVy/AJ0XdIRnvKS4WV1srzXCA4zmjPMRFlKAMx5hZ4yGaOg8oOCqnYIrmIdmenGwB9uaT95Oe8edQzjdOckYBxnwR/qLPJdoQkSBxlJIfIjNJRN6wl5oiIKdthtn9/ysSEY7cq32wnqB2rmzARFRKlVhQ3MPeKoss2+2rBmJFomSpYBo/KCRJiLhdC9SM6liqtxIcgn74bPr6BofA7QJ0/O1LK1AkvoseO/SZuQkjplIuuyv2a4QukkDuU90lPbshSxVBIJOY6JJyAzThOoc8uf9FJ3bRHPNy1HNTxL+HbqEmhraAHTr6//TX9NsX/4sh3Jn+mf9pSYSVpxOq+iivzSdp4XXrecQfyzgXWVNvbZ6HoDeyoC/ayUKwoKMEaP19tl2EHitr1K/1+2kSpmm217R8oJ9YtAhBpZ4RmmfV9OCk3lHepMZBjWWMUiz1dd9Ypz2QJuTgmAqL1d02f3L+WcBer1ELTuT0qTcnPDiteO35bz5AybMDHQ=)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAIV3ic3VXdb5swEH/nrzi5b+tCgFYVQk2ltdu0Sau6rlX3Ghcc8GowMk5IOvV/3zmACzSt2mlPsyzwffzu8H3B81IqDZf6csnjO4cPSPdMFlpJUY353+hGLnXlfKcpg98O4LqKUVHccFa3DLN4EkFlBZZd80RnEZRUsUK7WwqmEFh5xniaaavQkFbaeDqlyl0xpXlMhdsaDLyXlEopeLyJeqIPoqab6qKwqGu21p8SrntX6K6hW9FAYJgRzI+rVQrrXBTVjGRal9F0Wte1Wx+4UqXTwPO8KWoQWGEQTuV6RjzwwD/CTU6c45Li9SuM8x2bEalokTLS0pPtxWYkILDgQsxIIQsUJjPinEMIoZPD5Ai3I8APwMMX2g3wNbEknpx7h0zHjm7F8k1uDnGjwbA1GxonHTEJd7pQLHmLhwA3mjtsjRpvk45A360HE8mT+SALC6xSd0FzLjC75CP7RW+WcEWLCs5lIclT3VLyQl/xexaB/1gyD87j87OiOetVwXpUrRPo3j0DtIgzqSpbcWeoz5RFDtkWdUvju1TJZYFF9oPFGvMv2KgAb6VKmHJjKSTaI3thHJJdCl0fDGQdSmNpVc23kNGlzSppkvAi7aO/5o/93e8FbGmq42zAr+RSxRjQeUI1jbhBmlTtY1u8n8O+7R/XHHbG/FWBfwcHOCoObQL6Y+P/i79m+Tj8eYlTjOufjac2EzY4vQnY1/7SDtROvZmoT/V3JbwfWdO7XTyfKL1UAX81IQOzzYRUmBYwTAKb7bObJnhsrtKcm9FSZ1yz7azocP4Y6PeAvgXuMTbENTD/1bgds8kso3UuEwzNNr7uNRdsoPTwqiSYzisVW/X/pP8sQc+3qEXnUpqSW1BRPff5XTs//AGF+EO6)
