@@ -1,7 +1,6 @@
 ```qml
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 Page {
     ScrollView {
         id: scrollView
@@ -11,35 +10,16 @@ Page {
         ScrollBar.vertical.policy: ScrollBar.AlwaysOn
         TextEdit {
             id: textEdit
+            width: scrollView.width - 20
             text: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-<path stroke="orange" stroke-width="2" fill="none" d="
-M 8 8
-m -6 -6
-l 12 0
-l 0 12
-l -12 0
-l 0 -12
-z
-"/>
-<path stroke="blue" stroke-width="2" fill="none" d="
-M 8 8
-m -4 -4
-l 8 0
-l 0 8
-l -8 0
-l 0 -8
-z
-"/>
-<path stroke="red" stroke-width="2" fill="none" d="
-M 8 8
-m -2 -2
-l 4 0
-l 0 4
-l -4 0
-l 0 -4
+<path stroke="orange" stroke-width="1" fill="none" d="
+M 8 2
+L 14 14
+L 2 14
 z
 "/>
 </svg>`
+            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
             font.family: "DejaVu Sans Mono"
             font.pointSize: 10
         }
@@ -56,6 +36,7 @@ z
         Image {
             id: scratch
             source: `data:image/svg+xml,` + textEdit.text
+            smooth: false
         }
     }
     
@@ -84,11 +65,11 @@ z
                 id: preview
                 anchors.fill: parent
                 source: `data:image/svg+xml,` + textEdit.text
-                smooth: false
+                sourceSize: Qt.size(width, height)
             }
         }
     }
 }
 ```
 
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAIV3ic3VXdb5swEH/nrzi5b+tCgFYVQk2ltdu0Sau6rlX3Ghcc8GowMk5IOvV/3zmACzSt2mlPsyzwffzu8H3B81IqDZf6csnjO4cPSPdMFlpJUY353+hGLnXlfKcpg98O4LqKUVHccFa3DLN4EkFlBZZd80RnEZRUsUK7WwqmEFh5xniaaavQkFbaeDqlyl0xpXlMhdsaDLyXlEopeLyJeqIPoqab6qKwqGu21p8SrntX6K6hW9FAYJgRzI+rVQrrXBTVjGRal9F0Wte1Wx+4UqXTwPO8KWoQWGEQTuV6RjzwwD/CTU6c45Li9SuM8x2bEalokTLS0pPtxWYkILDgQsxIIQsUJjPinEMIoZPD5Ai3I8APwMMX2g3wNbEknpx7h0zHjm7F8k1uDnGjwbA1GxonHTEJd7pQLHmLhwA3mjtsjRpvk45A360HE8mT+SALC6xSd0FzLjC75CP7RW+WcEWLCs5lIclT3VLyQl/xexaB/1gyD87j87OiOetVwXpUrRPo3j0DtIgzqSpbcWeoz5RFDtkWdUvju1TJZYFF9oPFGvMv2KgAb6VKmHJjKSTaI3thHJJdCl0fDGQdSmNpVc23kNGlzSppkvAi7aO/5o/93e8FbGmq42zAr+RSxRjQeUI1jbhBmlTtY1u8n8O+7R/XHHbG/FWBfwcHOCoObQL6Y+P/i79m+Tj8eYlTjOufjac2EzY4vQnY1/7SDtROvZmoT/V3JbwfWdO7XTyfKL1UAX81IQOzzYRUmBYwTAKb7bObJnhsrtKcm9FSZ1yz7azocP4Y6PeAvgXuMTbENTD/1bgds8kso3UuEwzNNr7uNRdsoPTwqiSYzisVW/X/pP8sQc+3qEXnUpqSW1BRPff5XTs//AGF+EO6)
+You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAH9Hic3VXfb5swEH7nr7Dcl21tIaTVFKFSqek2bVKrrkvVvsYFB7wYGxknJJ36v+/MDwdoVlXTnmYhwL77bO67uw+W5VJpdKtvVyxaOqw3dS+l0ErywvlOEop+OQjGLIIVfs9o2SyYweIAFdZgl0sW6zRAOVFUaLeaIQ+NrT2lLEm1dain1lqfNCXKXVOlWUS422w4Hr3mlEvOom3QMV3wkmyLG2FRd3SjP8dMd0Jow9CNqWdozt2F2ARz3P0UMww6QPOzYp2gTcZFEeJU6zzwvLIE0IkrVeKNR6ORBx4YrWGrqdyEeIRGyP8IFz53znICWxfA/JKGWCoiEoqb+XF1boh9jBaM8xALKcAYh9i5RhOg9gr5p3DBc2weTw72YEdz2vm8H5Ii+bWMaVCR4T7A9EI/SBVP5UrERG1v1IXYlilVtIdbQE24C5IxDhTjT/QnuV+hGREFupZC4pe+uWRCz9gTnOTvyHp2dvcvimS0k4rNoGSOUfvsbEBElEpV2LRfgj9VFtlftqhHEi0TZSIM0A8aaeCW00EVPAIJVLmR5BL2wweTaIL3ObTF2LO1KA1pK+pvwYOgzchJHDORdNHfsl2TtaPpK6KjtLdeyJWKgNB5TDQJmEGaFB9CyR3N0aEtYte89JGZlOarF4QXdG823pSSD+gEOvnUpqbb1f9fZjTNhonJchAZph+sMJgcWXIGqtB6f230rnWvBe+l/75S6DJrWr/l84XTa7XxV7o0NpfRJQVpQWYRo211b8QIrI2U1++1MpUp07RSnxbnD4F+B+hb4AGlfVwN89+M26N2ZhivWvEqft07xvvS9vymJJiezBVdd390/yxBrzfvDl3r6a12C3h5V9Fy1FDy/g8xtT3+/Bv6fi7c)
