@@ -1,4 +1,4 @@
-You can [Try the example online!](https://stephenquan.github.io/qmlonline/?zcode=AAAKAnic7VZRb9owEH7nV1ioD+UlSkA8LNEeOjZplbqpXafttcY5EquOnTlnAar47zuHQBMoUKRuT70HRM7fnb+77xJbFqWxyO7wzknx2JOdx2BiNFqjql3/DV8ah1Wvd8szYE89Rjbl4jGzxuk0Zj9AINeZojUmjDI2Zv2pIkCfrWpw/ZMDT4GWfvLpJ26bNN68wyEaTeEIC6RockWb4MOQ4WnIqA0xeuKsBY3XOoXFJCfOQPQrJKq/JMwDCyXRhsuS6rzCS9FCDwZ1mlY9rWZ4k5TJx0Vbz1ktqvmVXEhcxiwKwq3zRlboybW28sa1yI2tAkEEwV5rv7kn2wGRjkpSyt8yxTymjQlL9SAUgcilSinAEwvmfv3FyK8gsxyPhOY1oBNbmBRUzD50nOSCjCPEzOf43DztFOVtrd1Do+XFk/TdXz3s4UquABGCRuvMwrLfAT33dfVK6YZvIF34Lt3HHfu/Io7eRXwLEb+Bdv9IuPvN93ZHve13eOvdNHkmldprsNQSJVe+nLgZhtauzaf8i1eHzhzLdUVwfzp0aN7DH0dJKc+VlgV/AeHtlrsKWgCWOlv/jdk4DFu7PgdYrhQcTertuyumYNuZS2tKsH4I+8049hM2s6aopzJhaOrjITlJoa5OkEzr7IZO3CZPFIzPyLM6Kmu71QuJRzp9VqnRptTwFMVDJW7jx4fj9yZz5rSoyTUXgHr6B61CqrlEkbP9BW+CV8DCmPqBzq5zRMk+IuoghsnOazrjTmEHMkoOM54YuqppmuCALjf0n97Kw1eaaNBb/QX6M8Vx)
+You can [Try the example online!](https://stephenquan.github.io/qmlonline/?zcode=AAAKEHic7VbBjtowEL3zFRbqAaQqIiAODephSyt1JVot3VV7XeMMxFrHTp2xAK34945DgIQsUKRtTzuHyBm/Gb+Z58SWaWYssilOnRRPLVl7DcZGozUqP/ZP+No4zFutO74A9txiZDMunhbWOB1H7AcI5HqhaI4Jo4yNWHumCNBmmwJcPBLgMdDUA5994rZM4807HKLRFI6wQoomV7gLPg3pX4YMqhCjx85a0HirY1iNE+IMRD9HovpTwjKwkBFt6GRU5w12RAXd7RZpKvVUmuFNUiYfF+49V7Wo4JdxIXEdsV7Q2zsnMkdPrrKUN65FYmweCCII9lb7xT3ZGoh0VJJS/pIxJhEtTFiqByENRCJVTAGeWLD08y9GfgW5SPBMaFIAarGpiUFF7EPNSS5YcISI+Ryfy7ejorxttXsstXz3LH33N48NXMYVIEJQar2wsG7XQIe+bv5Suv6bdK8h3ccj+78iDt5EfA0Rv4F2/0i4+93/9ki9/X947901eS6VajRYaomSK1/OtiiS9rBq+Sv/4tWhM8dynRPcnw41mvfw21FSynOjZcpfQHi74y6HCoDFzhbDiA17vcqqhwDLlYKzSb19d+kMbDVzZk0G1m/Cdrkd2yM2tyYtduWIoYlY6AeXKBTVCZJpm93QiVvmCYPhFXk2Z2Wttnol8Uynryo13JXau0TxVIn7+OHp+MbOnDstCnLlBaDY/d1KIflSokhYc8Kb4DmwXkT9QGe3OcJRExHWEP3R0Wc6505hDTIYnWY8NnRV07SDA7rc0Ji+Sn+lmWJAfVET+sRtp3G/eb/l1m1t/gAcj8pV)
 
 ```qml
 import QtQuick
@@ -18,7 +18,7 @@ Page {
     Page {
         id: page1
         background: Rectangle { color: "black" }
-        opacity: 1.0
+        opacity: 0.0
         ListView {
             anchors.centerIn: parent
             implicitWidth: contentItem.childrenRect.width
@@ -66,7 +66,7 @@ Page {
     StackView {
         id: stackView
         anchors.fill: parent
-        initialItem: Page { }
+        initialItem: Item { }
         replaceEnter: Transition {
             SequentialAnimation {
                 PauseAnimation { duration: 500 }
@@ -90,6 +90,6 @@ Page {
         }
     }
     
-    Component.onCompleted: stackView.replace(page1)
+    Component.onCompleted: Qt.callLater(stackView.replace, page1)
 }
 ```
