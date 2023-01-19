@@ -1,4 +1,4 @@
-You can [Try the example online!](https://stephenquan.github.io/qmlonline/?zcode=AAAJkXic7VZNb9swDL3nVwjBDs3FsBPkMBs7dNmAFeiGdh26axWZsYXKkiFTSIIi/32U43i20/QD6HYqD0FMPVKPfLRkWZTGIrvGayfF/Uj2HoOF0WiNqob+S741DqvR6IpnwB5GjGzJxX1mjdNpzH6CQK4zRWtMGGVszMZLRYAx29Xg+icHngIt/eLLz9w2abx5h0M0msIRNkjR5IoOwach0+chsy7E6IWzFjRe6BQ2i5w4A9GvkKjeSlgHFkqiDWcl1XmOZ6KDnkzqNJ16Os3wJimTj4taz6taVPMruZC4jVkUhK3zUlboyXW28sa1yI2tAkEEwV5ov7kn2wORjkpSyt8yxTymjQlL9SAUgcilSinAEwvWfv3RyG8gsxyfCM1rQC+2MCmomH3sOckFGUeImc/xpXkaFOVtr91do+WHB+m7v7s7wpVcASIEjdaZhe24B/rb190LpZu+gXThu3SfBvZ/RZy9i/gWIn4H7f6RcDeH83agXnsOt95Dk1dSqaMGSy1RcuXLiZth6OzaHOVfvTp051iuK4L726FH84pbrhSocy0L/si6tx+uWILtIFhpTQnWT8q4mZlxwlbWFPXoJAxNfYYnLHW2jonZPAw77A52I6iP+8yGrsQmRxTMX5hj2OVu5RuJTxT+qqKiQ1Hhc4ROFdTGz0/HHw3KymlRk2vu43oYJ51CqrVEkbPjBW+CV8DCmPqBzu5zRMkxIuohpsngrVlxp7AHmSWnGS8MfTlpmtKAvjXoP70kp78woslo9wdzbqo1)
+You can [Try the example online!](https://stephenquan.github.io/qmlonline/?zcode=AAAKAnic7VZRb9owEH7nV1ioD+UlSkA8LNEeOjZplbqpXafttcY5EquOnTlnAar47zuHQBMoUKRuT70HRM7fnb+77xJbFqWxyO7wzknx2JOdx2BiNFqjql3/DV8ah1Wvd8szYE89Rjbl4jGzxuk0Zj9AINeZojUmjDI2Zv2pIkCfrWpw/ZMDT4GWfvLpJ26bNN68wyEaTeEIC6RockWb4MOQ4WnIqA0xeuKsBY3XOoXFJCfOQPQrJKq/JMwDCyXRhsuS6rzCS9FCDwZ1mlY9rWZ4k5TJx0Vbz1ktqvmVXEhcxiwKwq3zRlboybW28sa1yI2tAkEEwV5rv7kn2wGRjkpSyt8yxTymjQlL9SAUgcilSinAEwvmfv3FyK8gsxyPhOY1oBNbmBRUzD50nOSCjCPEzOf43DztFOVtrd1Do+XFk/TdXz3s4UquABGCRuvMwrLfAT33dfVK6YZvIF34Lt3HHfu/Io7eRXwLEb+Bdv9IuPvN93ZHve13eOvdNHkmldprsNQSJVe+nLgZhtauzaf8i1eHzhzLdUVwfzp0aN7DH0dJKc+VlgV/AeHtlrsKWgCWOlv/jdk4DFu7PgdYrhQcTertuyumYNuZS2tKsH4I+8049hM2s6aopzJhaOrjITlJoa5OkEzr7IZO3CZPFIzPyLM6Kmu71QuJRzp9VqnRptTwFMVDJW7jx4fj9yZz5rSoyTUXgHr6B61CqrlEkbP9BW+CV8DCmPqBzq5zRMk+IuoghsnOazrjTmEHMkoOM54YuqppmuCALjf0n97Kw1eaaNBb/QX6M8Vx)
 
 ```qml
 import QtQuick
@@ -68,9 +68,12 @@ Page {
         anchors.fill: parent
         initialItem: Page { }
         replaceEnter: Transition {
-            ParallelAnimation {
-                NumberAnimation { property: "opacity"; from: 0.0; to: 1.0; duration: 500 }
-                ScaleAnimator { from: 1.5; to: 1.0; duration: 500 }
+            SequentialAnimation {
+                PauseAnimation { duration: 500 }
+                ParallelAnimation {
+                    NumberAnimation { property: "opacity"; from: 0.0; to: 1.0; duration: 500 }
+                    ScaleAnimator { from: 1.5; to: 1.0; duration: 500 }
+                }
             }
         }
         replaceExit: Transition {
