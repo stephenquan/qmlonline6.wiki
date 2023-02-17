@@ -1,3 +1,5 @@
+You can [Try this example Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAF33icnVPdbpswFL7nKY7YTTJtQH5HsqaT2qtJjdRWfQHXOMSqsZkxgajKu+8YAnGSdheDQM6vz3c+zuFZrrSBJ/NUcvrm8TM1uFfSaCUKz3skKYN3D/B6JfQt1aqUyRKeGTVEpgJ9QJVQegn+lzheLAjx4dCEP/DCrFXCxDHdXhxTudyRhOmiN25KSQ1XEkiSDIZOtL0EM8BrWMGamG2wEUrpQSNqIhOVYfxXmEXR8Od11v6/ssi/sybzyyyS50wmg3def8Oa+JCDE3HopXuFHEsmTaCklbEaQzqapr1T6DPLGTFMOzxklsUPiEMrSzF2Cb9b1wV3NebUZ5Y9WvZnFq0MseSjg5w5EKTAUbAQn0xAiRAPFtagQxFolqkdw35lwurhRcPt+4VnZ6C4xBN2xOkloDhPBnkdRVEfphsKlmB0yU7GUkou06vUG0ztg5R80TxNmf4cNvLd0X3wvDDsuAv+ZOJiDT7dirvSGJzXtjFnphu94onZLiFuUW0ZT7emVz/Zob6B4y7lmhUFS+AXbtU8xpXC9aq23DC/j3xV2qLul49SeuU8QomCmfNROFUyKFSpKQ6OX+SEsu9H/EGxS/1T0DF9Pj2ZunZc2weYN5u4wfwqsF+/JfqqkneDL6gzIYuVvzUmX4ZhVVVBNQmUTsNxFEWhBQQ7zqo7Va/8CCIYzfHn33o3OW5mA6LAj/LGVl0xa9pwIVa+xHVr9WTlr2GKt4ARRN4aZ8ZRZnh38sKRpzBH+UcjT/BfwLiR54086Q46OcYQ2+TRUVk4Jy36k0auY2wPOEU5CoqudhY4szW6onGv+F6IvFjObv8C0W6TMw==)
+
 ```qml
 import QtQuick
 import QtQuick.Controls
@@ -51,25 +53,27 @@ Button {
 
 //space-invader.svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-<rect x="4" y="4" width="1" height="1"/>
-<rect x="10" y="4" width="1" height="1"/>
-<rect x="5" y="5" width="1" height="1"/>
-<rect x="9" y="5" width="1" height="1"/>
-<rect x="4" y="6" width="7" height="1"/>
-<rect x="3" y="7" width="2" height="1"/>
-<rect x="6" y="7" width="3" height="1"/>
-<rect x="10" y="7" width="2" height="1"/>
-<rect x="2" y="8" width="11" height="1"/>
-<rect x="2" y="9" width="1" height="1"/>
-<rect x="4" y="9" width="7" height="1"/>
-<rect x="12" y="9" width="1" height="1"/>
-<rect x="2" y="10" width="1" height="1"/>
-<rect x="4" y="10" width="1" height="1"/>
-<rect x="10" y="10" width="1" height="1"/>
-<rect x="12" y="10" width="1" height="1"/>
-<rect x="5" y="11" width="2" height="1"/>
-<rect x="8" y="11" width="2" height="1"/>
+<path
+    stroke="black"
+    fill="none"
+    d="M 4 4 l 1 0
+M 10 4 l 1 0
+M 5 5 l 1 0
+M 9 5 l 1 0
+M 4 6 l 7 0
+M 3 7 l 2 0
+M 6 7 l 3 0
+M 10 7 l 2 0
+M 2 8 l 11 0
+M 2 9 l 1 0
+M 4 9 l 7 0
+M 12 9 l 1 0
+M 2 10 l 1 0
+M 4 10 l 1 0
+M 10 10 l 1 0
+M 12 10 l 1 0
+M 5 11 l 2 0
+M 8 11 l 2 0"
+/>
 </svg>
 ```
-
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAAHtXicnZPRbpswFIbveQqL3STTBiRpKGFJJ7VXk1ppqfoCjnHAKtjMmEBU5d13DISQpCxoqEVw/B38/398WJIKqdBarXNG3g129mo9Ca6kiDPD+I1Dij4MBNcGk/dQipwHPnqlRGEexrCGiIiF9JH5xfMWC4xNdKjwZ5apFxHQuGnXF4NWxnc4oDJri9ucE8UERzgIRuMOra+YKsRKtEIvWEXWNhZCjqpHiXkgEuC/ornjjH9cd+3/qwv/u2vmXnbhNKU8GH2w8hvsCf/40CEO7dOTgIw55coSXD/DbhTiqEwbJ/SVphQrKjs5JDrFT4KDKg2B9dGveukiuxJ6yrPKHir7s4oUCuvwYQGfLYDIGI6ClrhWFsFx/KxljY4qLEkTsaPglwe0HF8Yru9vLDkTxTh8YYc7XiwC50lBrhPHaTFZReAjJXN6KuacMx5etS6htYUEf5MsDKnslw15H+M+GIZtH7Oz/iTxxRj0TsVjrhSc19pY50xX7wULVOQjr1YVURZGqn3tmaHWQDNLqaRZRgP0E6bK9WCkYLyKiClqtuRGSK26HT5CyNViI8Wx5p0fhRHBrUzkksDBMbMUE/q90W9lu9A8QU27e3cqHe10a59o3m69SvMmBr9mHfTVTsYSbqhMYp6tzEip1LftoiisYmYJGdpTx3FsLQjtGC0eRbkyHeSgiQt/5oOxlBAfguKdifbVvZK7MidmE7p+tDvgxBlKzitwfhtcDAVrkW4L3veBswq8b8FpH+hegLMbtgd8clqB3slNr52aXAz1vbjtezL4kzWoXQ3bfAjZZDQIHb5/fYx0ireS926SehIe/gIYzihb)
