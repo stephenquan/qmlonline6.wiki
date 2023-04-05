@@ -1,3 +1,4 @@
+```qml
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -125,3 +126,4 @@ DelegateModel {
         newItems.setGroups(index,1,visible ? ["all","visible"] : ["all"]);
     }
 }
+```
