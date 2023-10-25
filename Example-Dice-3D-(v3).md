@@ -1,9 +1,8 @@
-You can [Try this example online!](https://stephenquan.github.io/qmlonline/?zcode=AAAR6Xic3Vbbbts4EH33VxDqiwu4siwpWUWtC2RjLBCg2d2kRV+CPNA0LRGRSIGiYieL/PsOdY1l2VYuRdEOEpoiD4fDwxnOsDgRUqFLdZkxcjtgG5/mmeBKiihtj3/B9yJT7WFnNvgXBxT9N0AgbOGjBD7zjzkmt4EUGYfBK0oU5kEEQEREJKSPjHee63knRwZ6zOF/i0WlplKVwprFaSQ4/Uoop/XcjEnQxwTH0RcWhAqU4njOKFdnhe5LZcpgjocT0xqhjeZ9uVvHjtWuHIY3Bq9oQrGi0pm10FpiQEc+ut6a0HJtzBihEzO9C4wRAgssdDPagzxukBPvANZpsCcHoG4D/XAIa5fYk8PWHpXQDzuxN1sjQBYNgEy/i/1KaBZReSUU1ndsrv2C5BlW+HqyrXJ7xf3TFXb3igsN2LG/llRkklDtprXvGjvBsXYPhqN0lyNUMqNLnEXqosTv2b+SBVsus5Re4MRH3+haZXIXa90nOFc09pFuey7TgjkJhUxNiDow9JzrqJbQ761gxRYq9JFtu72XhFSH8vPWnMfN29NXqrMtWRQ9+1xaKs9oXMzqdrH9Cr6yB5q/VCl0hjlho5KE973VPfZGat95IVPQsAfICjg6y/2hYm1r4kXa50IpEdc6i89XaLrAMmDgsRPrWUoU8POKO62S2ipkas9D0ZZ+93cYtR+xe3b3IR98dNTN4La2zZHmq+n9I1UoAomTkJEzHFOJOxIvySeeQv+SohWckRC3p0rnjo5EDe++Z1kfte0Ty9q0PpEioVLdo4XI5lCHpMRHjmWN4SkOzRivh0WH8aEuYMwyHvN+GZSQkzcDMyU4KkL4DlKEkM5imJIR0v9PkAUJRfud0dVGFbH3MSoqrbz02V0LFaTtJ68ssLJ4TuUpZ3GeJZ9YoSBkqGoRWhEGTt3Kro17w20kkPNqneY5XzIOEVAjZMY544GPlMya0aXUEf+HDXelhI+am1pkMldUXKD1A6xfv5X1znFP6x8Hg/EY1YXg4BM0aB1HPJ0aoVKJPx6vVitz5ZhCBmMbFo51XYXuwFn+FOupYUFx5djwZ3wefNKVb5FepwaMlBmj6GsvmhrvXNc1xgAlTBLwdAIqJscGIvfFr5wabo2FeMmxesvPtaH2TzPUdgtDvdxOp4YSQtpQr0DqFZ3QzSM5v8KRWtf0hsd3f9rxvd6nf8O779Dak6ij34uot/Sol5N6/AuQ6v1Qop5xq30s6Mf//wB+ZY8=)
+You can [Try this example online!](https://stephenquan.github.io/qmlonline/?zcode=AAAQJXic3VZdT9swFH3vr7DCS5FYGpq0C4EiMSokpHUbMO1l2oPruolFYneOQwsT/33X+WoSWhamTohF4Cb28cm95344LFoIqdCVukoYue2w2qN5LriSIowb8/a48wX7FP3qILjYzEMLeEwfppjc+lIkHCavKVGY+yEAERGhkB4y9lzHdY8GBnpM4Z/ErKApqGLYMzsLBac3hHJaro2ZBD4mOA4/Mj9QQIqjKaNcnWfcV8qU/hR3D03rANWG/fxtG95YvJXDdG3yAhNtN4vAsxuRSELB+jEj9NCM73yjwvgsepiijxFNQiqvhcLaA/PeQ4eu1ZbD3sZx1JrC2Ubxrj1HfyPH6iVmDLZR1M1Y332WKhC+xIuAkXMcUYk3xI6kC1XohYTEreFCIW7PlA7+hliDDq5lHaMHCItlWbW1hRQLKtU9molkCqkcEw/ZltWbYBWYEV51sxvGu7oGzCWbqeAgrQczoDpP9yEF92uUMcEhTfP1DjJaSHvWjckB0v8VZCZCNn5jdGmPK65jTgIhY3POwlBXn6QVf7NiTatnezlloj0vXl6jSTSl8oxDOHW4KlYoLH2qGoIWgkHIG9lmlBiIxiL2UMlpXvI540ytWWTCOeO+h5RM1rNzKSIPve9DrJTw0DpSs0SmRGls8gju1vrVrqy3hy2tf+x0er20lsyfUdhowe07daXhlbkcKwnmNQo0c3AC8LCiUlws75XtfK0E+E8lwyGo8b2W4mM6x0moJvl6o2hTn9l8nsR0ghce+kpXKpHNtly34FJREE+PW2D6KsoCMh1efMmflEbzSsvVQ/2+sxWSVfHzmMtofRz+ybaNJbvpKpSvRKkF/oY9ZL0lhptu3o7yTrR1++PWFR2alo7BwB4gDXF4nspfOPlkoRXbVCilyyXnyB5fsHMC1c24bujPblLgX3uJi6+YZQDVbrxQzqez9Zn104/yDk6kQb0flJ8gnRMY0CoKeTwyAqUWXq+3XC7NpW0K6ff60Eh66ZfKHRweH8RqZFjIQnYf/ozTzon+mMrSf2TATJ4i2b1O0ZGx5ziO0QMoYZLAyUeA4nBoIHKf/cqR4ZRYOD9TrH7laWlo/9UM7TuZoW5qp11CCSFNqJsh9Y6N0LpL9ltwqRGmHbrvvJr7bmvvdxj7DawthRr8X0LtMqP+XtThGxDV/adCvSCqbSxop/9v315X4A==)
 
 ```qml
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Layouts
 import QtQuick3D
 Page {
     id: page
@@ -13,47 +12,12 @@ Page {
         DirectionalLight { ambientColor: Qt.rgba(1.0, 1.0, 1.0, 1.0) }
         Node {
             id: node
-            Repeater3D {
-                model: [
-                    ["Dice1.svg", 0, 0 ],
-                    ["Dice6.svg", 0, 180 ],
-                    ["Dice3.svg", 0, 90 ],
-                    ["Dice4.svg", 0, -90 ],
-                    ["Dice2.svg", 90, 0 ],
-                    ["Dice5.svg", -90, 0 ],
-                ]
-                delegate: Node {
-                    eulerRotation.x: modelData[1]
-                    eulerRotation.y: modelData[2]
-                    Model {
-                        source: "#Rectangle"
-                        materials: [
-                            DefaultMaterial {
-                                diffuseMap: Texture {
-                                    sourceItem: Item {
-                                        anchors.centerIn: parent
-                                        width: 224
-                                        height: 224
-                                        Image {
-                                            anchors.fill: parent
-                                            source: modelData[0]
-                                            sourceSize: Qt.size(width, height)
-                                        }
-                                        Text {
-                                            anchors.horizontalCenter: parent.horizontalCenter
-                                            anchors.bottom: parent.bottom
-                                            anchors.bottomMargin: 10
-                                            text: modelData[0]
-                                            color: "white"
-                                        }
-                                    }
-                                }
-                            }
-                        ]
-                        z: 50
-                    }
-                }
-            }
+            Face { imageSource: "Dice1.svg" }
+            Face { imageSource: "Dice6.svg"; eulerRotation.y: 180 }
+            Face { imageSource: "Dice3.svg"; eulerRotation.y: 90 }
+            Face { imageSource: "Dice4.svg"; eulerRotation.y: -90 }
+            Face { imageSource: "Dice2.svg"; eulerRotation.x: 90 }
+            Face { imageSource: "Dice5.svg"; eulerRotation.x: -90 }
         }
         OrthographicCamera {
             id: cameraOrthographicFront
@@ -74,7 +38,7 @@ Page {
         loops: Animation.Infinite
         running: true
         from: 720; to: 0
-        duration: 10000
+        duration: 30000
     }
     NumberAnimation {
         target: node
@@ -82,7 +46,42 @@ Page {
         loops: Animation.Infinite
         running: true
         from: 360; to: 0
-        duration: 10000
+        duration: 30000
+    }
+}
+
+// Face.qml
+import QtQuick
+import QtQuick.Controls
+import QtQuick3D
+Node {
+    property string imageSource: ""
+    Model {
+        source: "#Rectangle"
+        materials: [
+            DefaultMaterial {
+                diffuseMap: Texture {
+                    sourceItem: Item {
+                        anchors.centerIn: parent
+                        width: 224
+                        height: 224
+                        Image {
+                            anchors.fill: parent
+                            source: imageSource
+                            sourceSize: Qt.size(width, height)
+                        }
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.bottom: parent.bottom
+                            anchors.bottomMargin: 10
+                            text: imageSource
+                            color: "white"
+                        }
+                    }
+                }
+            }
+        ]
+        z: 50
     }
 }
 
