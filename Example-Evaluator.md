@@ -1,10 +1,13 @@
-```
+You can [Try Evaluator Online!](https://stephenquan.github.io/qmlonline/?zcode=AAANDHicpVZtT+Q2EP6+v8I1Ui/pgbdHWwllRSsOONGKl7vjBB+qqmcc767BsYPtsESn/e8d520T7y4qrRGbZDxvnnlmxiLLtXHok/tUCPYwEoNPcqyVM1rakH5OS124jvyYSa2kULwl4EfDkvGj+2UPtvac1vJBODz6SGccfRshWE44yROET5+oLKjTBlfk61wKdyP4omHziyo218aSqZAyQTk1XLluUxsBn9QJrRJwj9xw4wSjsmM41ik/TYXrKfRLpAniz7kZEDvrla1bkbp5gpwp+Bau3PApN4anZ1zM5q51jsyrTzRG+wPBKUSTTGkmZFn5mkvqptpkRFt0eHiI8ILaDKPfED7h9/SmQNdUWXShlcYIQnWsCzhsE6h2Of4Mdr9K7pAtMnSI3qG3aB/+f4L/nycjppXVkhOpZxEGDtCz6znjyWjkhbwIPuNSanSrjUwxyahj82hc0yLyQzyOAzW1kj+ury6JdUaomZiWURa3KlNQCafzJ6PuhDr+RWQ8UpBT/xHFuwjP50mWJdbiUHVaqU5bVdI6UPYnwjTPJYcdzKgx2vm3O6rgD6O/JiNgIxZwF4XqYGOTr0D23n4dRFKrLxDL4zlVM55W+QEYyXNw2UTwxuKOe9kDV2UsAGyLr78bX/4XxjxXC68BW+1F/VvXTgmF8HwGrNKzc9NzycPkRLMiA3jWwCd9UqOqekwLxXw5IUC3c2UEBRr3NPm0+KS4Mud6Wu1Ouk0xRZGrsPymjvabOIgL6CyMQiA22RDPWv47L6/v7jlz2+SDhFY+vkUYRRgezr/GeJOBV4uHQbFzvTgFCJoICj+MS5NviE6b+pUPLS55JYwrHYBNsAUUn2V+STPuTa+ovqVeFtkdpHJAz7i10ErjSQiBgZs30Fn5pvS95KbPAIhUOSxUyqfgQho3cQsSvUJAnfItKWtVCmUd9HKQQR+NzoTlIadfwEncnKvIoMNfe+cwcbzG2ywoVN+yfGhamV6KevAcomBIX25AS7+X9Koh3gwN3ySi18TamTIIQGuQSU5NFHju1VWpQRweUVfEAdsw9b0iQFWYUAjcVmYVsrBwliM46njc73YE5npwKXjt3WF0Lmx/1DMp8l6Ly2Buw7j3TBf+teex761NpLrtbrNLB4wMrtILO4syO9tlWoaHrhmib832rrOJH1BE6UUUL4OossL40f47lMQzZIDpQjm0h96tx8r/gkN8BroS9MH4ql4ZXtQNvz07efI/FRG07f/Y8d1R9jAzYAXO+hmqCqaS5Gtokb6HiMqn72Hyw81hh3Ne3RZ2GGN4A6Y/60WdgUBZ41hzg6m+Bvt+OG4o11rXi7PMr/qaApFe22kOAY+1rYWhuU9uUhknt/B55OCWkr73caGmvDJHqlzMuRkaXP4bx2uPXrinODu8qWzzHO8cHBzgLQ70QXHNoBzke2rIU3NJTVa0dYj0wJBrKVjZ4yZHckFLe6V66ld9qG4ePY1hsQz7SyDumx0hBIBAM7tBCxkyrE24lZVVBda85F4LBSMWx7v4TgLA8WYP6hH5og8hy3/0Aq7uKx+W/wA+SqRW)
+
+```qml
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import qmlonline
 import "qrc:/qt5-qml-toolkit"
 Page {
+    title: "Evaluator"
     SplitView {
         anchors.fill: parent
         orientation: Qt.Vertical
@@ -12,7 +15,7 @@ Page {
             id: expr
             SplitView.fillWidth: true
             SplitView.preferredHeight: parent.height / 2
-            font.family: Qt.platform.os === "wasm"                             ? "DejaVu Sans Mono" : "Courier"
+            font.family: Qt.platform.os === "wasm" ? "DejaVu Sans Mono" : "Courier"
             text: `let sum = 1 + 2 + 3 + 4;
 console.log("sum: ", sum);
 
@@ -130,5 +133,3 @@ ListView {
     }
 }
 ```
-
-You can [Try it Online!](https://stephenquan.github.io/qmlonline/?zcode=AAANEXicpVZtb9s2EP7uX8ExwCqtCb1mGxDIyIY0bZENeWmbIvkwDCtD0RYTilRIKo5Q+L/vqDdLtBMsGw1LInl3fHj33JEiL7Rx6JP7VAp2NxGjLjnWyhktbTh+Sitdun74PpdaSaF4N4DvDUum9+6XPZjac1rLO+Hw5CNdcPRtgqBdFlK4K8GXbd83qlimjSVzIWWCCmq4cv2kNgK61AmtEsBBrrhxglHZCxzrlL9PhRsY9E2kCeKPhRkN9qvXa12L1GUJcqbkT0gVhs+5MTw94WKRuQ4cyeoumqL9keIc3EbmNBeyqrEWkrq5NjnRFh0eHiK8pDbH6Ln2G8Lv+C29KtElVRadaaUxShA+1iU4wuDReo4/AqavkjtkyxwdojfoNdqH/0/w/3k2YVpZLTmRehFhkAA7u14ynk0mXsmr4BMupUbX2sgUk5w6lkXTZiwiP8TTODDTGPnj8uKcWGeEWoh5FeVxZzIFk7Bzv2vq3lHHv4icRwri7TtRvItwliV5nliLQ9NpbTrtTEnrwNifCNOikBxmMKPGaOe/bqiCH0Z/zSYgRiyQLwrNwcQ2rDDs0X4deVKrL+DL44yqBU/r2AHF5ClANhF8sbiXXg2IVy8WkLnj3t8tlv/FPy/VUW8k1qBonk1eVZAkjycgKr04NwNInibvNCtzoG6TFGQ41JqqX/NSMZ9qCJjvXBU9UBkPLPmw+KC4quB6Xs/O+kkxR5Gref6q8farOPAL2CyNQqA22+LPRv87r69vbjlzT+kHAa0xvkYYRRhezn/GeNsCL1YPnWIzvXwPFDQRFIXQL228wTtd6NcYOl7yWhnXNoCbsBaM+Cjzc5pzv/R61NfV8zK/gVCOxnNuLdTTeBZSYATzisqSbwvfczB9BECljmGpUj4HCGnc+i0I9JoBTcifCFlnUijroM6DDvpodC4sDyV9A0niMq4igw5/HezDxPGGbNsgUX3J8q7pdAYhGtBzzILx+GoLW4a1ZJAN8XZq+CIRvcTXzlSBA7oFmeTURAFyb64ODeLwivokDsTGoR8kAardhELidjprl4WJs5rAVqfTYbUjcLgHN4OXXiAmp8IOrwFMimJQ4nI40+Eq4IXO/OcAsa+traf66X6yDwccGVylZ3YR5Xaxy7QMN90IRN/a6V1nE39AEaWXUbwKvMpK44/93yElHiECTJfKoT30ZtNX/gmA+AJsJeiD8Vm9XnjZFPxu7+TBP+pBsLb/Yy93Q9ndwsAqsNfPkFVwKkm+wRbpa4ioMX0PJz/cHHY45/VtYYcxhrdw+rNeNhEIjLXA2ttN3RvN+8NxS7o2tp49y3xrring6Y2ZdhPw2phaGlr44Cb14uQaukcObinpW+8XaqoLc6SqZcbNeMHVvwHeIHrmnuLs+KbyFHK8c3BwgJ8AMCTFJYN0kG+pIQ/tBTZZj21SZECGQkvBqoE0OZJLWtkLNTC/rkNN8RhYDJNlXF8CdV/sCCFABJrbLVbIWGDjhFuvss7ARpbcaqHgiMXxLr6RQHC8HUFzRD6LIRT5jyjgWr/GsPoHEoqg2Q==)
